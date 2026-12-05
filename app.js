@@ -35,7 +35,7 @@ assertions:
 const TARGET_SNIPPETS = {
   ts: {
     file: 'out_mod_zlib/src/rfc1950_zlib/adler32/impl.ts',
-    meta: 'Strict TypeScript · 0 repairs · 45/45 suite tests',
+    meta: 'Strict TypeScript · 0 repairs · 45/45 tests',
     lang: 'ts',
     code: `// Module rfc1950_zlib/adler32 (spec file rfc1950_zlib/01_zlib_adler32.yaml)
 
@@ -109,7 +109,7 @@ const FACADE_SNIPPETS = {
     cli: 'llm-es-compiler --mode module -s ../specs/pdf_iso_32000/deps/rfc1950_zlib -l TypeScript -o out_mod_zlib',
     meta: 'src/api.ts (8,591 B) · 67/67 facade tests passed',
     stats: '5/5 core modules cached · 0 core LLM calls',
-    note: 'Default target audience: another coding agent. Includes a self-documenting entry header, typed SpecError code unions, BytesLike input normalization, and zero re-implementation of core math.',
+    note: 'Designed for coding agents by default. Adds a self-documenting header, typed SpecError codes, and flexible byte inputs without duplicating core logic.',
     code: `/**
  * zlib / DEFLATE facade (RFC 1950 + RFC 1951) over the verified core engine.
  *
@@ -162,7 +162,7 @@ export function inflateRaw(data: BytesLike, offset: number = 0): DecodeResult {
     cli: 'llm-es-compiler --mode module -s ../specs/pdf_iso_32000/deps/rfc1950_zlib -l TypeScript -o out_mod_zlib --api-prompt "Implement a Fluent Builder API with a ZlibPipeline class..."',
     meta: 'src/api.ts (5,765 B) · 0 repairs · facade tests passed',
     stats: '5/5 core modules cached · 0 core LLM calls',
-    note: 'Changing --api-prompt only invalidated manifest.facade. All 5 core modules stayed cached on disk; only src/api.ts and src/api.test.ts were regenerated and verified.',
+    note: 'Changing --api-prompt only invalidates the facade. All 5 core modules stay cached on disk; only src/api.ts and src/api.test.ts are regenerated and tested.',
     code: `import type { InflateResult } from './rfc1950_zlib/inflate/types';
 import { InflateDeflateStream } from './rfc1950_zlib/inflate/impl';
 import { ReadZlibStream } from './rfc1950_zlib/zlib_decoding/impl';
@@ -206,7 +206,7 @@ export class ZlibPipeline {
     cli: 'llm-es-compiler --mode module -s ../specs/pdf_iso_32000 -l TypeScript -o out_mod_pdf',
     meta: 'src/api.ts (56,402 B · 1,541 lines) · 66/66 facade tests · 0 repairs',
     stats: '48/48 core modules cached · 0 core LLM calls',
-    note: 'Synthesized from the 39 root PDF modules (hiding the 9 nested crypto/zlib dep modules). Exposes PdfDocument, openPdf, createPdf, AcroForm filling, outlines, annotations, Standard 14 fonts, codecs, and encrypted incremental updates.',
+    note: 'Built from the 39 root PDF modules (hiding the 9 internal crypto and zlib modules). Exposes PdfDocument, openPdf, createPdf, AcroForm filling, outlines, annotations, Standard 14 fonts, codecs, and encrypted incremental updates.',
     code: `/**
  * # PDF facade (ISO 32000-1:2008)
  *

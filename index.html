@@ -24,10 +24,10 @@
           <span class="brand-sub">Executable Specifications of Standards</span>
         </a>
         <nav class="nav" aria-label="Primary">
-          <a href="#specimen">Specimen</a>
+          <a href="#specimen">Example</a>
           <a href="#architecture">Architecture</a>
           <a href="#facade">Public API</a>
-          <a href="#benchmarks">Ledger</a>
+          <a href="#benchmarks">Packages</a>
           <a href="#quickstart">Quickstart</a>
           <a class="nav-ext" href="https://github.com/llm-es/compiler" target="_blank" rel="noreferrer">compiler</a>
           <a class="nav-ext" href="https://github.com/llm-es/specs" target="_blank" rel="noreferrer">specs</a>
@@ -44,36 +44,18 @@
             <p class="lead">
               <code>llm-es</code> replaces hand-written reference implementations with strict, language-agnostic YAML
               specifications of RFCs and ISO 32000. A deterministic front-end checks types, error propagation, grammars,
-              and dependency views before any model runs; an LLM backend compiles each module into locked tests, core
-              implementations, and a swappable public facade.
+              and dependencies before any model runs; an LLM backend compiles each module into locked tests, internal
+              modules, and a customizable public API.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#quickstart">Run the compiler</a>
               <a class="btn" href="#benchmarks">Verified builds</a>
             </div>
-            <div class="stat-strip" aria-label="Measured project metrics">
-              <div class="stat-cell">
-                <span class="stat-val num">48</span>
-                <span class="stat-lbl">PDF Modules</span>
-              </div>
-              <div class="stat-cell">
-                <span class="stat-val num">700</span>
-                <span class="stat-lbl">Spec Tests</span>
-              </div>
-              <div class="stat-cell">
-                <span class="stat-val num">3</span>
-                <span class="stat-lbl">Targets (TS/Rs/Py)</span>
-              </div>
-              <div class="stat-cell">
-                <span class="stat-val num">0</span>
-                <span class="stat-lbl">Runtime Deps</span>
-              </div>
-            </div>
           </div>
 
-          <div class="specimen" aria-label="Live specification to code specimen">
+          <div class="specimen" aria-label="Specification to compiled code example">
             <div class="panel-bar">
-              <span class="panel-title">Specimen · rfc1950_zlib/01_zlib_adler32.yaml</span>
+              <span class="panel-title">Example · rfc1950_zlib/01_zlib_adler32.yaml</span>
               <div class="tabs" role="tablist" aria-label="Compiled target language">
                 <button class="tab-btn is-active" data-lang="ts" role="tab" aria-selected="true">TypeScript</button>
                 <button class="tab-btn" data-lang="rust" role="tab" aria-selected="false">Rust</button>
@@ -83,7 +65,7 @@
             <div class="code-split">
               <div class="code-pane">
                 <div class="code-meta">
-                  <span>Source Spec (normative YAML)</span>
+                  <span>Source Spec (YAML)</span>
                   <span>2,244 B · 1 contract · 4 assertions</span>
                 </div>
                 <pre class="code-pre" id="spec-source"></pre>
@@ -91,7 +73,7 @@
               <div class="code-pane">
                 <div class="code-meta">
                   <span id="target-file">out_mod_zlib/src/rfc1950_zlib/adler32/impl.ts</span>
-                  <span id="target-meta">Strict TS · 0 repairs</span>
+                  <span id="target-meta">Strict TypeScript · 0 repairs</span>
                 </div>
                 <pre class="code-pre" id="target-code"></pre>
               </div>
@@ -108,8 +90,8 @@
               <h2>Deterministic compiler front-end, stateless LLM backend.</h2>
               <p class="section-intro">
                 Large standards like ISO 32000-1 (1.64 MB of YAML across 48 modules) cannot fit into a single prompt.
-                <code>llm-es</code> compiles one module at a time in topological order, bounding every prompt to the
-                module plus its pruned dependency signatures.
+                <code>llm-es</code> compiles one module at a time in topological order, limiting each prompt to one
+                module and the dependency signatures it actually uses.
               </p>
             </div>
           </div>
@@ -136,24 +118,24 @@
 
               <rect x="170" y="22" width="154" height="86" fill="#FAF8F3" stroke="#151412" stroke-width="1.2" />
               <text x="180" y="42" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1F4E79">02 STATIC CHECK</text>
-              <text x="180" y="60" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#151412">No-LLM Validator</text>
-              <text x="180" y="77" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">Zod · DAG · errors</text>
-              <text x="180" y="91" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">expr AST · PEG</text>
+              <text x="180" y="60" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#151412">Static Validator</text>
+              <text x="180" y="77" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">schema · DAG · errors</text>
+              <text x="180" y="91" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">expressions · PEG</text>
 
               <line x1="324" y1="65" x2="352" y2="65" stroke="#151412" stroke-width="1.2" marker-end="url(#arrow)" />
 
               <rect x="354" y="22" width="146" height="86" fill="#FAF8F3" stroke="#151412" stroke-width="1.2" />
-              <text x="364" y="42" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1F4E79">03 PRUNED VIEW</text>
-              <text x="364" y="60" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#151412">Interface Digest</text>
-              <text x="364" y="77" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">called sigs only</text>
-              <text x="364" y="91" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">no computation</text>
+              <text x="364" y="42" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1F4E79">03 DEPENDENCIES</text>
+              <text x="364" y="60" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#151412">Interface View</text>
+              <text x="364" y="77" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">called signatures</text>
+              <text x="364" y="91" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">no function bodies</text>
 
               <line x1="500" y1="65" x2="528" y2="65" stroke="#151412" stroke-width="1.2" marker-end="url(#arrow)" />
 
               <rect x="530" y="22" width="164" height="86" fill="#F3E4E1" stroke="#B53324" stroke-width="1.2" />
               <text x="540" y="42" font-family="IBM Plex Mono, monospace" font-size="10" fill="#B53324">04 MODULE BUILD</text>
-              <text x="540" y="60" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#151412">Per-Module Synth</text>
-              <text x="540" y="77" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">types → tests → impl</text>
+              <text x="540" y="60" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#151412">Compile Module</text>
+              <text x="540" y="77" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">types → tests → code</text>
               <text x="540" y="91" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">verify &amp; RepairGuard</text>
 
               <line x1="694" y1="65" x2="722" y2="65" stroke="#151412" stroke-width="1.2" marker-end="url(#arrow)" />
@@ -161,7 +143,7 @@
               <rect x="724" y="22" width="114" height="86" fill="#FAF8F3" stroke="#151412" stroke-width="1.2" />
               <text x="734" y="42" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2B5B3F">05 VERIFY</text>
               <text x="734" y="60" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#151412">Full Suite</text>
-              <text x="734" y="77" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">all test names</text>
+              <text x="734" y="77" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">all spec tests</text>
               <text x="734" y="91" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">llm-es.lock</text>
 
               <line x1="838" y1="65" x2="866" y2="65" stroke="#B53324" stroke-width="1.2" marker-end="url(#arrow-red)" />
@@ -169,33 +151,33 @@
               <rect x="868" y="22" width="104" height="86" fill="#FAF8F3" stroke="#B53324" stroke-width="1.2" />
               <text x="876" y="42" font-family="IBM Plex Mono, monospace" font-size="10" fill="#B53324">06 FACADE</text>
               <text x="876" y="60" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#151412">Public API</text>
-              <text x="876" y="77" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">agent default</text>
+              <text x="876" y="77" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">default API</text>
               <text x="876" y="91" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">or --api-hints</text>
 
               <!-- Cache feedback annotation -->
               <path d="M 781 108 L 781 134 L 612 134 L 612 110" fill="none" stroke="#5C584F" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#arrow)" />
               <text x="696" y="146" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">
-                content-addressed cache: computation edits keep types; --api-hints edits keep all core modules cached
+                content-addressed cache: logic edits reuse types; --api-hints edits reuse all core modules
               </text>
             </svg>
           </div>
 
           <div class="notes-grid">
             <article class="note-cell">
-              <span class="note-kicker">01 · MATHEMATICAL PURITY</span>
+              <span class="note-kicker">01 · EXPLICIT ALGORITHMS</span>
               <h3>No algorithmic shortcuts in specs</h3>
               <p>
                 A spec never says "compress using zlib." Every loop, bit shift, wraparound rule, and matrix order is
-                explicitly written in <code>computation</code> so the model acts as a deterministic translator rather
-                than guessing from memory.
+                explicitly written in <code>computation</code> so the model translates the specification step by step
+                instead of guessing from memory.
               </p>
             </article>
             <article class="note-cell">
-              <span class="note-kicker">02 · STATIC CHECKS BEFORE INFERENCE</span>
+              <span class="note-kicker">02 · STATIC CHECKS FIRST</span>
               <h3>Five deterministic verification passes</h3>
               <p>
-                Before calling any adapter, <code>loadProject</code> checks strict Zod schemas, dependency DAG order,
-                cross-file type and error propagation across calls, formal expression ASTs, and PEG left-recursion.
+                Before calling any model, <code>loadProject</code> validates schemas, dependency ordering, cross-file
+                types and error propagation, expression syntax, and grammar rules.
               </p>
             </article>
             <article class="note-cell">
@@ -203,8 +185,8 @@
               <h3>Locked assertions &amp; SPEC DEFECT</h3>
               <p>
                 During repair, <code>RepairGuard</code> prevents dropping, skipping, or weakening tests. Contradictions
-                in a spec emit <code>SPEC DEFECT:</code> into <code>SPEC_DEFECTS.txt</code> and halt dependents rather
-                than silently fudging code.
+                in a spec emit <code>SPEC DEFECT:</code> into <code>SPEC_DEFECTS.txt</code> and stop dependent modules
+                instead of silently working around the bug.
               </p>
             </article>
             <article class="note-cell">
@@ -227,25 +209,25 @@
             <div>
               <h2>Strict ABI inside, swappable API outside.</h2>
               <p class="section-intro">
-                Internal modules follow a fixed procedural ABI so separately compiled modules always link. A final
-                facade phase generates a curated public entry point on top—defaulting to a self-documenting API for
-                other coding agents, or reshaped via <code>--api-prompt</code> / <code>--api-hints</code> with zero
-                core rebuilds.
+                Internal modules follow a fixed procedural ABI so separately compiled modules always link together. A
+                final facade step builds a clean public entry point on top: by default, a self-documenting API designed
+                for coding agents, or a custom style via <code>--api-prompt</code> / <code>--api-hints</code> without
+                rebuilding the core.
               </p>
             </div>
           </div>
 
           <div class="facade-box">
             <div class="facade-bar">
-              <div class="tabs" role="tablist" aria-label="Public facade paradigm">
+              <div class="tabs" role="tablist" aria-label="Public API style">
                 <button class="tab-btn is-active" data-facade="default" role="tab" aria-selected="true">
-                  Zlib · Agent Default
+                  Zlib · Default API
                 </button>
                 <button class="tab-btn" data-facade="fluent" role="tab" aria-selected="false">
-                  Zlib · Fluent (--api-prompt)
+                  Zlib · Fluent API (--api-prompt)
                 </button>
                 <button class="tab-btn" data-facade="pdf" role="tab" aria-selected="false">
-                  PDF · Agent Default (48 modules)
+                  PDF · Default API (48 modules)
                 </button>
               </div>
               <span class="facade-metrics num" id="facade-stats">5/5 core modules cached · 0 core LLM calls</span>
@@ -263,11 +245,11 @@
       <section class="section" id="benchmarks">
         <div class="container">
           <div class="section-head">
-            <span class="section-num">§ 03 / Measured Ledger</span>
+            <span class="section-num">§ 03 / Packages</span>
             <div>
               <h2>Verified spec packages.</h2>
               <p class="section-intro">
-                Counts below come directly from <code>llm-es-compiler plan --json</code> and live module-mode runs.
+                Numbers below come from <code>llm-es-compiler plan --json</code> and module-mode builds.
                 <code>pdf_iso_32000</code> includes its nested crypto and compression dependencies (<code>zlib</code>, <code>md5</code>,
                 <code>arcfour</code>, <code>aes128</code>, <code>cbc_aes128</code>).
               </p>
@@ -290,7 +272,7 @@
               <tbody id="pkg-table-body">
                 <tr>
                   <td><code>pdf_iso_32000</code></td>
-                  <td>ISO 32000-1:2008 (PDF 1.7 + deps)</td>
+                  <td>ISO 32000-1:2008 (PDF 1.7 + dependencies)</td>
                   <td class="num">48</td>
                   <td class="num">1,637 KB</td>
                   <td class="num">490</td>
@@ -314,22 +296,13 @@
                   </td>
                 </tr>
                 <tr>
-                  <td><code>rfc9293_tcp</code></td>
-                  <td>RFC 9293 + IPv4/RTO (experimental)</td>
-                  <td class="num">11</td>
-                  <td class="num">213 KB</td>
-                  <td class="num">64</td>
-                  <td class="num">83</td>
-                  <td><span class="pill">Static validator pass</span></td>
-                </tr>
-                <tr>
                   <td><code>rfc1071_checksum</code></td>
                   <td>RFC 1071 Internet Checksum</td>
                   <td class="num">1</td>
                   <td class="num">4.3 KB</td>
                   <td class="num">2</td>
                   <td class="num">7</td>
-                  <td><span class="pill">Shared network dep</span></td>
+                  <td><span class="pill">Shared network dependency</span></td>
                 </tr>
               </tbody>
             </table>
@@ -342,7 +315,7 @@
           <div class="section-head">
             <span class="section-num">§ 04 / Usage</span>
             <div>
-              <h2>Validate, inspect views, and compile.</h2>
+              <h2>Validate, inspect the plan, and compile.</h2>
               <p class="section-intro">
                 Clone <code>llm-es/compiler</code> and <code>llm-es/specs</code> side by side, install dependencies, and
                 compile any standard with your choice of provider plugin.
@@ -371,7 +344,7 @@ npm run plan -- ../specs/pdf_iso_32000</pre>
 
             <div class="cmd-item">
               <div class="cmd-head">
-                <span>3 · Swap public facade style with zero core rebuilds</span>
+                <span>3 · Change the public API style without rebuilding core modules</span>
                 <button class="copy-btn" data-copy="cmd-facade">Copy</button>
               </div>
               <pre class="cmd-code" id="cmd-facade">npm run compile -- --mode module -s ../specs/pdf_iso_32000/deps/rfc1950_zlib -l TypeScript -o out_zlib \
@@ -399,7 +372,7 @@ npm run plan -- ../specs/pdf_iso_32000</pre>
 
     <footer class="colophon">
       <div class="container colophon-inner">
-        <span>llm-es · MIT License · Standards authored in YAML, compiled into tested code.</span>
+        <span>llm-es · MIT License · Standards written in YAML, compiled into tested code.</span>
         <span>
           <a href="https://github.com/llm-es/compiler" target="_blank" rel="noreferrer">github.com/llm-es/compiler</a>
           ·
