@@ -431,6 +431,37 @@ h2 {
   max-width: 64ch;
 }
 
+/* Why list */
+.why-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 36px;
+}
+
+.why-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.why-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.why-list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 /* Pipeline Schematic */
 .diagram-frame {
   border: 1px solid var(--rule);
@@ -674,6 +705,9 @@ tr:last-child td {
     gap: 6px;
   }
   .plugins-row {
+    grid-template-columns: 1fr;
+  }
+  .why-list {
     grid-template-columns: 1fr;
   }
 }

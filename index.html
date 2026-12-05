@@ -25,6 +25,7 @@
         </a>
         <nav class="nav" aria-label="Primary">
           <a href="#specimen">Example</a>
+          <a href="#why">Why</a>
           <a href="#architecture">Architecture</a>
           <a href="#facade">Public API</a>
           <a href="#benchmarks">Packages</a>
@@ -82,10 +83,48 @@
         </div>
       </section>
 
+      <section class="section" id="why">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-num">§ 01 / Why use it</span>
+            <div>
+              <h2>Why compile standards from specs.</h2>
+            </div>
+          </div>
+
+          <ul class="why-list">
+            <li>
+              <strong>Custom, feature-specific builds:</strong> Shape the generated public API to fit your app
+              (<code>--api-prompt</code> / <code>--api-hints</code>) instead of wrapping a bloated library.
+            </li>
+            <li>
+              <strong>Cross-language parity:</strong> Compile one spec to TypeScript, Rust, and Python so services,
+              CLIs, and browser code agree on every edge case and error code.
+            </li>
+            <li>
+              <strong>No third-party dependencies:</strong> Own plain, readable source code directly in your repo with
+              no supply-chain tree or surprise breaking updates.
+            </li>
+            <li>
+              <strong>Safer than prompting from scratch:</strong> Static validation and locked spec tests catch subtle
+              bit-level, wraparound, and malformed-input bugs before code ships.
+            </li>
+            <li>
+              <strong>Auditable reference source:</strong> Every algorithm and test vector lives in structured YAML
+              tied to RFC and ISO clauses, not buried in legacy code.
+            </li>
+            <li>
+              <strong>Easy to recompile later:</strong> Keep the spec stable and regenerate for new languages,
+              runtimes, or better models without rewriting the logic by hand.
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <section class="section" id="architecture">
         <div class="container">
           <div class="section-head">
-            <span class="section-num">§ 01 / Pipeline</span>
+            <span class="section-num">§ 02 / Pipeline</span>
             <div>
               <h2>Deterministic compiler front-end, stateless LLM backend.</h2>
               <p class="section-intro">
@@ -205,7 +244,7 @@
       <section class="section" id="facade">
         <div class="container">
           <div class="section-head">
-            <span class="section-num">§ 02 / Public Interface</span>
+            <span class="section-num">§ 03 / Public Interface</span>
             <div>
               <h2>Strict ABI inside, swappable API outside.</h2>
               <p class="section-intro">
@@ -245,7 +284,7 @@
       <section class="section" id="benchmarks">
         <div class="container">
           <div class="section-head">
-            <span class="section-num">§ 03 / Packages</span>
+            <span class="section-num">§ 04 / Packages</span>
             <div>
               <h2>Verified spec packages.</h2>
               <p class="section-intro">
@@ -313,7 +352,7 @@
       <section class="section" id="quickstart">
         <div class="container">
           <div class="section-head">
-            <span class="section-num">§ 04 / Usage</span>
+            <span class="section-num">§ 05 / Usage</span>
             <div>
               <h2>Validate, inspect the plan, and compile.</h2>
               <p class="section-intro">
