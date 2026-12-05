@@ -233,8 +233,8 @@
               <h3>Zero built-in model vendors</h3>
               <p>
                 The core compiler ships no LLM SDKs. Providers implement a minimal <code>v1</code> adapter contract
-                (<code>executePrompt(prompt, dir)</code>), making Anthropic API, local models, and headless
-                <code>claude -p</code> interchangeable.
+                (<code>executePrompt(prompt, dir)</code>), making Anthropic, OpenAI, and local
+                <code>llama-server</code> models interchangeable.
               </p>
             </article>
           </div>
@@ -401,8 +401,8 @@ npm run plan -- ../specs/pdf_iso_32000</pre>
               <p>Bundled OpenAI Responses plugin using <code>OPENAI_API_KEY</code>.</p>
             </div>
             <div class="plugin-card">
-              <code>--adapter claude-cli · ./plugin.js</code>
-              <p>Headless <code>claude -p</code> plugin or any custom module implementing the <code>v1</code> contract.</p>
+              <code>--adapter llama-server · ./plugin.js</code>
+              <p>Bundled local <code>llama.cpp</code> server plugin or any custom module implementing the <code>v1</code> contract.</p>
             </div>
           </div>
         </div>
