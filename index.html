@@ -44,7 +44,7 @@
             <h1>Standards as verifiable source code.</h1>
             <p class="lead">
               <code>llm-es</code> replaces hand-written reference implementations with strict, language-agnostic YAML
-              specifications of RFCs and ISO 32000. A deterministic front-end checks types, error propagation, grammars,
+              specifications of RFCs and PDF (ISO 32000). A deterministic front-end checks types, error propagation, grammars,
               and dependencies before any model runs; an LLM backend compiles each module into locked tests, internal
               modules, and a customizable public API.
             </p>
@@ -128,7 +128,7 @@
             <div>
               <h2>Deterministic compiler front-end, stateless LLM backend.</h2>
               <p class="section-intro">
-                Large standards like ISO 32000-1 (1.64 MB of YAML across 48 modules) cannot fit into a single prompt.
+                Large standards like PDF (ISO 32000-1, 1.64 MB of YAML across 48 modules) cannot fit into a single prompt.
                 <code>llm-es</code> compiles one module at a time in topological order, limiting each prompt to one
                 module and the dependency signatures it actually uses.
               </p>
@@ -158,8 +158,8 @@
               <rect x="170" y="22" width="154" height="86" fill="#FAF8F3" stroke="#151412" stroke-width="1.2" />
               <text x="180" y="42" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1F4E79">02 STATIC CHECK</text>
               <text x="180" y="60" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#151412">Static Validator</text>
-              <text x="180" y="77" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">schema · DAG · errors</text>
-              <text x="180" y="91" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">expressions · PEG</text>
+              <text x="180" y="77" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">schema · order · errors</text>
+              <text x="180" y="91" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5C584F">expressions · grammars</text>
 
               <line x1="324" y1="65" x2="352" y2="65" stroke="#151412" stroke-width="1.2" marker-end="url(#arrow)" />
 
@@ -246,9 +246,9 @@
           <div class="section-head">
             <span class="section-num">§ 03 / Public Interface</span>
             <div>
-              <h2>Strict ABI inside, swappable API outside.</h2>
+              <h2>Strict internal interface, swappable public API.</h2>
               <p class="section-intro">
-                Internal modules follow a fixed procedural ABI so separately compiled modules always link together. A
+                Internal modules follow a fixed internal interface (ABI) so separately compiled modules always link together. A
                 final facade step builds a clean public entry point on top: by default, a self-documenting API designed
                 for coding agents, or a custom style via <code>--api-prompt</code> / <code>--api-hints</code> without
                 rebuilding the core.
@@ -317,8 +317,8 @@
                   <td class="num">490</td>
                   <td class="num">700</td>
                   <td>
-                    <span class="pill pill-pass">TS 48/48 · 700/700</span>
-                    <span class="pill pill-pass" id="pdf-facade-pill">TS facade 66/66 · 0 repairs</span>
+                    <span class="pill pill-pass">TypeScript 48/48 · 700/700</span>
+                    <span class="pill pill-pass" id="pdf-facade-pill">TypeScript facade 66/66 · 0 repairs</span>
                   </td>
                 </tr>
                 <tr>
@@ -329,7 +329,7 @@
                   <td class="num">10</td>
                   <td class="num">45</td>
                   <td>
-                    <span class="pill pill-pass">TS 45/45 + facade</span>
+                    <span class="pill pill-pass">TypeScript 45/45 + facade</span>
                     <span class="pill pill-pass">Rust 45/45 + facade</span>
                     <span class="pill pill-pass">Python 45/45 + facade</span>
                   </td>

@@ -65,6 +65,7 @@ body {
 
 .code-pre::-webkit-scrollbar,
 .cmd-code::-webkit-scrollbar,
+#facade-cli::-webkit-scrollbar,
 .diagram-frame::-webkit-scrollbar,
 .table-wrap::-webkit-scrollbar {
   width: 8px;
@@ -74,12 +75,15 @@ body {
 .code-pre::-webkit-scrollbar-track,
 .code-pre::-webkit-scrollbar-corner,
 .cmd-code::-webkit-scrollbar-track,
-.cmd-code::-webkit-scrollbar-corner {
+.cmd-code::-webkit-scrollbar-corner,
+#facade-cli::-webkit-scrollbar-track,
+#facade-cli::-webkit-scrollbar-corner {
   background: var(--code-bg);
 }
 
 .code-pre::-webkit-scrollbar-thumb,
-.cmd-code::-webkit-scrollbar-thumb {
+.cmd-code::-webkit-scrollbar-thumb,
+#facade-cli::-webkit-scrollbar-thumb {
   border-color: var(--code-bg);
 }
 
@@ -102,7 +106,8 @@ body {
   }
 
   .code-pre,
-  .cmd-code {
+  .cmd-code,
+  #facade-cli {
     scrollbar-width: thin;
     scrollbar-color: var(--ink-faint) var(--code-bg);
   }
@@ -290,9 +295,10 @@ h1 {
 
 .panel-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   padding: 8px 14px;
   border-bottom: 1px solid var(--rule);
   background: var(--bg);
@@ -351,8 +357,10 @@ h1 {
 
 .code-meta {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 4px 12px;
   padding: 6px 14px;
   border-bottom: 1px solid var(--rule);
   background: var(--surface);
@@ -364,6 +372,7 @@ h1 {
 .code-pre {
   margin: 0;
   padding: 12px 14px;
+  background: var(--code-bg);
   font-size: 0.76rem;
   line-height: 1.5;
   overflow-x: auto;
@@ -532,14 +541,34 @@ h2 {
 
 .facade-cmd {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  gap: 6px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--rule);
   background: var(--surface);
   font-family: var(--mono);
   font-size: 0.74rem;
+}
+
+#facade-cli {
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 7px 10px;
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+#facade-cli::before {
+  content: "$ ";
+  color: var(--ink-faint);
+  user-select: none;
+}
+
+#facade-meta {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
 }
 
 .facade-metrics {
@@ -603,7 +632,8 @@ tr:last-child td {
   padding: 1px 6px;
   border: 1px solid var(--rule);
   color: var(--ink-muted);
-  margin-right: 4px;
+  white-space: nowrap;
+  margin: 2px 4px 2px 0;
 }
 
 .pill-pass {
@@ -627,6 +657,7 @@ tr:last-child td {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 7px 14px;
   border-bottom: 1px solid var(--rule);
   background: var(--bg);
