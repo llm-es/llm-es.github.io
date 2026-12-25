@@ -106,7 +106,7 @@ def ComputeAdler32(payload: bytes) -> int:
 
 const FACADE_SNIPPETS = {
   default: {
-    cli: 'llm-es-compiler --mode module -s ../specs/pdf_iso_32000/deps/rfc1950_zlib -l TypeScript -o out_mod_zlib',
+    cli: 'llm-es-compiler --mode module -s ../rfc1950_zlib -l TypeScript -o out_mod_zlib',
     meta: 'src/api.ts (8,591 B) · 67/67 facade tests passed',
     stats: '5/5 core modules cached · 0 core LLM calls',
     note: 'Designed for coding agents by default. Adds a self-documenting header, typed SpecError codes, and flexible byte inputs without duplicating core logic.',
@@ -159,7 +159,7 @@ export function inflateRaw(data: BytesLike, offset: number = 0): DecodeResult {
 }`,
   },
   fluent: {
-    cli: 'llm-es-compiler --mode module -s ../specs/pdf_iso_32000/deps/rfc1950_zlib -l TypeScript -o out_mod_zlib --api-prompt "Implement a Fluent Builder API with a ZlibPipeline class..."',
+    cli: 'llm-es-compiler --mode module -s ../rfc1950_zlib -l TypeScript -o out_mod_zlib --api-prompt "Implement a Fluent Builder API with a ZlibPipeline class..."',
     meta: 'src/api.ts (5,765 B) · 0 repairs · facade tests passed',
     stats: '5/5 core modules cached · 0 core LLM calls',
     note: 'Changing --api-prompt only invalidates the facade. All 5 core modules stay cached on disk; only src/api.ts and src/api.test.ts are regenerated and tested.',
@@ -203,7 +203,7 @@ export class ZlibPipeline {
 }`,
   },
   pdf: {
-    cli: 'llm-es-compiler --mode module -s ../specs/pdf_iso_32000 -l TypeScript -o out_mod_pdf',
+    cli: 'llm-es-compiler --mode module -s ../pdf_iso_32000 -l TypeScript -o out_mod_pdf',
     meta: 'src/api.ts (56,402 B · 1,541 lines) · 66/66 facade tests · 0 repairs',
     stats: '48/48 core modules cached · 0 core LLM calls',
     note: 'Built from the 39 root PDF modules (hiding the 9 internal crypto and zlib modules). Exposes PdfDocument, openPdf, createPdf, AcroForm filling, outlines, annotations, Standard 14 fonts, codecs, and encrypted incremental updates.',

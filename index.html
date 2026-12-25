@@ -356,7 +356,8 @@
             <div>
               <h2>Validate, inspect the plan, and compile.</h2>
               <p class="section-intro">
-                Clone <code>llm-es/compiler</code> and <code>llm-es/specs</code> side by side, install dependencies, and
+                Each standard has its own repo, indexed in <code>llm-es/specs</code>. Clone <code>llm-es/compiler</code>, a spec
+                and the specs it depends on side by side, install dependencies, and
                 compile any standard with your choice of provider plugin.
               </p>
             </div>
@@ -369,8 +370,8 @@
                 <button class="copy-btn" data-copy="cmd-plan">Copy</button>
               </div>
               <pre class="cmd-code" id="cmd-plan">npm install
-npm run validate -- ../specs/pdf_iso_32000
-npm run plan -- ../specs/pdf_iso_32000</pre>
+npm run validate -- ../pdf_iso_32000
+npm run plan -- ../pdf_iso_32000</pre>
             </div>
 
             <div class="cmd-item">
@@ -378,7 +379,7 @@ npm run plan -- ../specs/pdf_iso_32000</pre>
                 <span>2 · Compile incrementally in module mode (TypeScript, Rust, or Python)</span>
                 <button class="copy-btn" data-copy="cmd-compile">Copy</button>
               </div>
-              <pre class="cmd-code" id="cmd-compile">npm run compile -- --mode module -s ../specs/pdf_iso_32000 -l TypeScript -o out_pdf --jobs 2</pre>
+              <pre class="cmd-code" id="cmd-compile">npm run compile -- --mode module -s ../pdf_iso_32000 -l TypeScript -o out_pdf --jobs 2</pre>
             </div>
 
             <div class="cmd-item">
@@ -386,7 +387,7 @@ npm run plan -- ../specs/pdf_iso_32000</pre>
                 <span>3 · Change the public API style without rebuilding core modules</span>
                 <button class="copy-btn" data-copy="cmd-facade">Copy</button>
               </div>
-              <pre class="cmd-code" id="cmd-facade">npm run compile -- --mode module -s ../specs/pdf_iso_32000/deps/rfc1950_zlib -l TypeScript -o out_zlib \
+              <pre class="cmd-code" id="cmd-facade">npm run compile -- --mode module -s ../rfc1950_zlib -l TypeScript -o out_zlib \
   --api-prompt "Fluent ZlibPipeline builder returning this for chaining."</pre>
             </div>
           </div>
